@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Will You Be My Valentine?</title>
+
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #f9e3e3;
+      font-family: Arial, sans-serif;
+      flex-direction: column;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      color: #d32f2f;
+    }
+
+    .buttons {
+      margin-top: 20px;
+    }
+
+    button {
+      -webkit-appearance: none;
+      appearance: none;
+      border: none;
+      outline: none;
+      touch-action: manipulation;
+    }
+
+    .yes-button {
+      font-size: 1.5em;
+      padding: 10px 20px;
+      margin-right: 10px;
+      background-color: #4caf50;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .no-button {
+      font-size: 1.5em;
+      padding: 10px 20px;
+      background-color: #f44336;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .gif_container img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+
+    .header_text {
+      font-size: 3em;
+      color: #d32f2f;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <!-- QUESTION PAGE -->
+
+  <div class="container" id="questionPage">
+    <h1>Will you be my Valentine?</h1>
+
+```
+<div class="buttons">
+  <button type="button" class="yes-button">Yes</button>
+  <button type="button" class="no-button">No</button>
+</div>
+
+<div class="gif_container">
+  <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW5lenZyZHI5OXM2eW95b3pmMG40cWVrMDhtNjVuM3A4dGNxa2g2dSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/VM1fcpu2bKs1e2Kdbj/giphy.gif">
+</div>
+```
+
+  </div>
+
+  <!-- YES PAGE -->
+
+  <div class="container hidden" id="yesPage">
+    <h1 class="header_text">Knew you would say yes!</h1>
+    <div class="gif_container">
+      <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExMmo3c3l5ODh3ZGN6NHhhaDE2Mjg1ZjkwOXczdDFxbWM3dTBtaW9zaiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/9XY4f3FgFTT4QlaYqa/giphy.gif">
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      // Update checker (safe to fail offline)
+      (async function checkForUpdates() {
+        const currentVersion = "1.0";
+        const versionUrl = "https://raw.githubusercontent.com/ivysone/Will-you-be-my-Valentine-/main/version.json";
+
+        try {
+          const response = await fetch(versionUrl);
+          if (!response.ok) return;
+          const data = await response.json();
+          if (currentVersion !== data.version) {
+            alert(data.updateMessage);
+          }
+        } catch {
+          console.log("Offline or update check skipped.");
+        }
+      })();
+
+      const messages = [
+        "Walaponokwa mwaiche!!",
+        "IWE!!!??",
+        "Are you positive?",
+        "Uli Serious",
+        "Just think about it!",
+        "If you say no, I will be really sad...",
+        "Nalakuzala nomba",
+        "I know where you stay",
+        "Ok fine, I will stop asking...",
+        "Just kidding, say yes please! ❤️"
+      ];
+
+      let messageIndex = 0;
+
+      const yesButton = document.querySelector(".yes-button");
+      const noButton = document.querySelector(".no-button");
+
+      noButton.addEventListener("click", () => {
+        noButton.textContent = messages[messageIndex];
+        messageIndex = (messageIndex + 1) % messages.length;
+
+        const currentSize = parseFloat(getComputedStyle(yesButton).fontSize);
+        yesButton.style.fontSize = (currentSize * 1.5) + "px";
+      });
+
+      yesButton.addEventListener("click", () => {
+        document.getElementById("questionPage").classList.add("hidden");
+        document.getElementById("yesPage").classList.remove("hidden");
+      });
+
+    });
+  </script>
+
+</body>
+</html>
